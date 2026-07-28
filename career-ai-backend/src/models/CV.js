@@ -11,12 +11,26 @@ const cvSchema = new mongoose.Schema(
       type: String,
       required: true
     },
-    analysis: {
-      skills: [String],
-      missingSkills: [String],
-      level: String,
-      score: Number,
-      analyzedAt: Date
+    fileName: {
+      type: String,
+      default: null
+    },
+    fileType: {
+      type: String,
+      enum: ["text", "pdf", "docx"],
+      default: "text"
+    },
+    title: {
+      type: String,
+      default: ""
+    },
+    version: {
+      type: Number,
+      default: 1
+    },
+    isActive: {
+      type: Boolean,
+      default: true
     }
   },
   { timestamps: true }

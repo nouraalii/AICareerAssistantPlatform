@@ -1,21 +1,25 @@
-<nav>
-    <div class="nav-right-logo">
-        <img src="" alt="">
-        <h2>AI Career Assistant</h2>
+<header class="app-workspace-header">
+  <div class="header-title-section">
+    <h1 class="header-page-title">{{ pageTitle() }}</h1>
+  </div>
+  
+  <div class="header-actions-section">
+    <!-- AI Status indicator -->
+    <div class="ai-status-indicator" [class.ready]="pageTitle() !== 'Learning Roadmap'">
+      <span class="pulse-dot"></span>
+      <span class="ai-status-text">
+        {{ pageTitle() === 'Learning Roadmap' ? '✦ AI OPTIMIZER ON' : '✦ AI Ready' }}
+      </span>
     </div>
-    <div class="nav-menu">
-        <ul>
-            <li><a href="">home</a></li>
-            <li><a href="">history</a></li>
-            <li><a href="">profile</a></li>
-        </ul>
-    </div>
-    <div class="profilePic">
-        <div>
-            <h3>User Name</h3>
-            <p>pro plan</p>
-        </div>
-        <img src="" alt="">
 
+    <!-- Notifications Bell -->
+    <button class="header-btn notification-btn">
+      <span class="icon">🔔</span>
+    </button>
+
+    <!-- Initials Avatar Badge -->
+    <div class="header-user-avatar">
+      {{ getInitials() }}
     </div>
-</nav>
+  </div>
+</header>

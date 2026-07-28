@@ -1,0 +1,366 @@
+.cv-management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cv-view-toggle-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cv-view-toggle-bar .status-msg {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.success-txt {
+  color: var(--color-success);
+}
+
+/* Screen 1 Grid */
+.cv-upload-flow-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+}
+
+@media (max-width: 992px) {
+  .cv-upload-flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.upload-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 380px;
+}
+
+.cv-drag-drop-zone {
+  flex: 1;
+  border: 2px dashed var(--border-dark);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  cursor: pointer;
+  background-color: rgba(9, 30, 66, 0.02);
+  transition: var(--transition-smooth);
+}
+
+.cv-drag-drop-zone:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(0, 82, 204, 0.02);
+}
+
+.upload-zone-icon {
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.upload-zone-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.upload-zone-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.upload-actions-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-analyze {
+  padding: 12px 24px;
+}
+
+/* Right Info column */
+.upload-info-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-tips-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.tips-checklist {
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tips-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tips-checklist span {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.neural-status-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.neural-status-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.load-progress {
+  height: 6px;
+  background-color: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.load-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  width: 35%;
+  border-radius: 3px;
+}
+
+.load-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.path-visualizer-illustration {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  color: #ffffff;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.glass-orb {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #0369a1);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.path-visualizer-illustration p {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* SCREEN 2: RESULTS REPORT */
+.cv-results-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .cv-results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cv-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.result-score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.circle-progress-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.score-circle-big {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 10px solid var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-circle-big .num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.score-circle-big .lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.level-tag-badge {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.profile-analysis-text h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.profile-analysis-text p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.btn-generate-roadmap {
+  width: 100%;
+}
+
+/* Result Skills tags column */
+.result-skills-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skills-box-section h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.skills-tags-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tag-have {
+  background-color: #e6fcf5;
+  color: #00875a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.tag-missing {
+  background-color: #ffebe6;
+  color: #de350b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.tag-source-lbl, .tag-priority-lbl {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Strategic Recs card */
+.result-recs-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lbl-strategic {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.recs-strategic-list {
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.recs-strategic-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.recs-strategic-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
+.skill-gap-progress-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gap-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.gap-progress-bar {
+  height: 6px;
+  background-color: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.gap-progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: 3px;
+}

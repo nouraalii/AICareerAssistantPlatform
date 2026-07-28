@@ -1,0 +1,381 @@
+.roadmap-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.path-header-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.path-sub-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.path-header-card h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.path-description {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin-bottom: 8px;
+}
+
+.path-header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Timeline Tracker line and points */
+.roadmap-timeline-tracker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin: 10px 0;
+  padding: 0 40px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 15px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background-color: var(--border-dark);
+  z-index: 1;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+  background: var(--bg-app);
+  padding: 0 10px;
+}
+
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--border-dark);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.step-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--border-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.timeline-step.active .step-num {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.timeline-step.active .step-lbl {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* Month card columns */
+.month-cards-grid {
+  margin: 10px 0;
+}
+
+.month-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  border: 1px solid var(--border-light);
+}
+
+.border-blue {
+  border-color: rgba(0, 82, 204, 0.2);
+}
+
+.border-blue-active {
+  border: 2px solid var(--color-primary);
+}
+
+.month-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.outcomes-box {
+  background-color: rgba(9, 30, 66, 0.02);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.lbl-outcomes {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.outcomes-list {
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.outcomes-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.outcomes-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.card-progress-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.progress-bar-lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 12px;
+}
+
+.card-progress-bar {
+  flex: 1;
+  height: 6px;
+  background-color: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.card-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.bg-blue {
+  background-color: var(--color-primary);
+}
+
+.month-card .pct {
+  color: var(--color-primary);
+}
+
+/* Month 2 specific status */
+.status-indicator-tag {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.module-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.step-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 10px 14px;
+  border: 1px solid var(--border-light);
+  background-color: rgba(9, 30, 66, 0.02);
+  color: var(--text-secondary);
+}
+
+.active-step {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.locked-step {
+  opacity: 0.6;
+}
+
+/* Locked Card Month 3 */
+.locked-month-card {
+  border-style: dashed;
+  background-color: rgba(9, 30, 66, 0.01);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.locked-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon-coming {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.lbl-coming {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sub-coming {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Bottom elements: Relevance & ready hire */
+.roadmap-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+@media (max-width: 992px) {
+  .roadmap-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.market-relevance-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.market-bar-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 120px;
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60px;
+  gap: 8px;
+}
+
+.bar-fill {
+  width: 32px;
+  background-color: var(--color-primary-light);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease-out;
+}
+
+.bar-col:hover .bar-fill {
+  background-color: var(--color-primary);
+}
+
+.bar-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.market-chart-caption {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ready-hire-card {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  padding: 30px;
+  gap: 10px;
+  border: none;
+}
+
+.icon-trophy {
+  font-size: 2.2rem;
+}
+
+.ready-hire-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ready-hire-card p {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.btn-matches {
+  background-color: #ffffff !important;
+  color: var(--color-primary) !important;
+  border: none !important;
+  width: 100%;
+}
+.btn-matches:hover {
+  background-color: #f4f6f9 !important;
+}

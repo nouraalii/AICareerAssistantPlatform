@@ -1,11 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { Header } from "../../components/header/header";
-import { RouterOutlet } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-main',
-  imports: [RouterOutlet, Header],
+  imports: [RouterOutlet, Header, RouterLink, RouterLinkActive, CommonModule],
   templateUrl: './main.html',
-  styleUrl: './main.css',
+  styleUrls: ['./main.css'],
 })
-export class Main {}
+export class Main {
+  public authService = inject(AuthService);
+  currentUser = this.authService.currentUser;
+}

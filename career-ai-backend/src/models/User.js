@@ -16,10 +16,33 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    title: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    bio: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    currentRole: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    targetRole: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    avatar: {
+        type: String,
+        trim: true,
+        default: ''
     }
-}, { timestamps: true }
-);
+}, { timestamps: true });
 
 const User = mongoose.model("User", userSchema);
 module.exports = User;
-

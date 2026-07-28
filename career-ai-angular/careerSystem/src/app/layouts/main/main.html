@@ -1,2 +1,50 @@
-<app-header></app-header>
-<router-outlet></router-outlet>
+<div class="app-layout-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar-aside">
+    <div class="sidebar-brand">
+      <h2 class="brand-title">Career AI</h2>
+    </div>
+
+    <nav class="sidebar-nav-menu">
+      <a routerLink="/dashboard" routerLinkActive="active-nav" class="nav-menu-item">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a routerLink="/cv/upload" routerLinkActive="active-nav" class="nav-menu-item">
+        <span class="icon">📄</span> Analyze CV
+      </a>
+      <a routerLink="/history" routerLinkActive="active-nav" class="nav-menu-item">
+        <span class="icon">🕒</span> History
+      </a>
+      <a routerLink="/roadmap" routerLinkActive="active-nav" class="nav-menu-item">
+        <span class="icon">🗺️</span> Roadmap
+      </a>
+      <a routerLink="/skills" routerLinkActive="active-nav" class="nav-menu-item">
+        <span class="icon">📈</span> Skill Tracker
+      </a>
+      <a routerLink="/profile" routerLinkActive="active-nav" class="nav-menu-item">
+        <span class="icon">👤</span> Profile
+      </a>
+    </nav>
+
+    <!-- User Profile Footer -->
+    @if (currentUser()) {
+      <div class="sidebar-footer-profile">
+        <div class="profile-avatar">
+          {{ (currentUser()?.name || 'U')[0].toUpperCase() }}
+        </div>
+        <div class="profile-details">
+          <span class="profile-name">{{ currentUser()?.name }}</span>
+          <span class="profile-membership">Member</span>
+        </div>
+      </div>
+    }
+  </aside>
+
+  <!-- Content Workspace -->
+  <div class="app-workspace-area">
+    <app-header></app-header>
+    <main class="main-body-container">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

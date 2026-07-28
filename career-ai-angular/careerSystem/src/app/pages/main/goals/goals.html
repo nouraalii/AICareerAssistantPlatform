@@ -1,0 +1,47 @@
+<div class="skill-tracker-page">
+  
+  <div *ngIf="errorMessage" class="error-banner" style="margin-bottom: 20px;">
+    <span>⚠️</span>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="successMessage" class="success-banner" style="margin-bottom: 20px;">
+    <span>✅</span>
+    <p>{{ successMessage }}</p>
+  </div>
+
+  <div class="tracker-layout">
+    <!-- Left Panel: Skill checklist -->
+    <div class="card checklist-card">
+      <div class="checklist-header">
+        <h4>Tracked Core Competencies</h4>
+        <button class="btn btn-primary" (click)="showAddForm = !showAddForm">
+          {{ showAddForm ? 'Hide Form' : '+ Add Skill' }}
+        </button>
+      </div>
+
+      <!-- Add Form toggle -->
+      <div class="add-skill-inline-form" *ngIf="showAddForm">
+        <div class="form-group">
+          <label class="form-label">New Skill Name</label>
+          <input type="text" [(ngModel)]="newTitle" class="form-control" placeholder="e.g. Docker, Python">
+        </div>
+        <button class="btn btn-accent" (click)="createGoal()">Save Skill</button>
+      </div>
+
+      <div class="skills-checklist-list">
+        <div class="checklist-item-row" *ngFor="let goal of goalsList">
+          <div class="chk-box-col">
+            <input type="checkbox" [checked]="goal.status === 'achieved'" (change)="completeOrDeleteGoal(goal._id)">
+          </div>
+          <div class="chk-content-col">
+            <strong [class.crossed]="goal.status === 'achieved'">{{ goal.title }}</strong>
+            <span class="sub" *ngIf="goal.targetRole">Target Role: {{ goal.targetRole }}</span>
+          </div>
+          <button (click)="completeOrDeleteGoal(goal._id)" class="delete-chk-btn">🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

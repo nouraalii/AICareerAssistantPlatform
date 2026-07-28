@@ -1,0 +1,145 @@
+<div class="cv-management-page">
+  
+  <div *ngIf="errorMessage" class="error-banner" style="margin-bottom: 20px;">
+    <span>⚠️</span>
+    <p>{{ errorMessage }}</p>
+  </div>
+  
+  <div *ngIf="successMessage" class="success-banner" style="margin-bottom: 20px;">
+    <span>✅</span>
+    <p>{{ successMessage }}</p>
+  </div>
+
+  <!-- Toggle view if CV is selected and analyzed -->
+  <div class="cv-view-toggle-bar" *ngIf="selectedCv?.analysis">
+    <button (click)="selectedCv = null" class="btn btn-secondary">
+      <span>⬅</span> Back to Upload
+    </button>
+    <div class="status-msg">
+      <span>🔔</span> Analysis Status: <strong class="success-txt">Complete</strong>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: UPLOAD & ANALYZE FORM -->
+  <div class="cv-upload-flow-grid" *ngIf="!selectedCv?.analysis">
+    <!-- Left: Drag Drop Area -->
+    <div class="card upload-form-card">
+      <div class="form-group">
+        <label class="form-label" for="targetRoleSelect">Target Role</label>
+        <select id="targetRoleSelect" [(ngModel)]="targetRole" class="form-control select-box">
+          <option value="Frontend Developer">Frontend Developer</option>
+          <option value="Backend Developer">Backend Developer</option>
+          <option value="Fullstack Developer">Fullstack Developer</option>
+          <option value="DevOps Engineer">DevOps Engineer</option>
+        </select>
+      </div>
+
+      <div class="cv-drag-drop-zone" (click)="fileInput.click()">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept=".pdf,.txt,.docx" style="display: none;">
+        <span class="upload-zone-icon">📥</span>
+        <span class="upload-zone-title" *ngIf="!selectedFile">Click to upload or drag and drop</span>
+        <span class="upload-zone-title" *ngIf="selectedFile">{{ selectedFile.name }}</span>
+        <span class="upload-zone-sub">PDF, DOCX or TXT (Max. 10MB)</span>
+      </div>
+
+      <div class="upload-actions-row">
+        <button (click)="triggerAnalysisAfterUpload()" [disabled]="isLoading" class="btn btn-primary btn-analyze">
+          <span>Analyze CV</span> ⚡
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Tips & Information -->
+    <div class="upload-info-pane">
+      <!-- Tips -->
+      <div class="card info-tips-card">
+        <h4>💡 Analysis Tips</h4>
+        <ul class="tips-checklist">
+          <li><span>✓</span> Ensure your contact info is clear</li>
+          <li><span>✓</span> Quantify your achievements (e.g., 20% growth)</li>
+          <li><span>✓</span> Include relevant technical keywords</li>
+        </ul>
+      </div>
+
+      <!-- Neural Engine Status -->
+      <div class="card neural-status-card">
+        <h4>Neural Engine</h4>
+        <p>Our AI model is currently optimized for Senior Engineering paths.</p>
+        <div class="load-progress">
+          <div class="load-fill"></div>
+        </div>
+        <span class="load-label">System Load: Stable</span>
+      </div>
+
+      <!-- Path visualizer image placeholder -->
+      <div class="card path-visualizer-illustration">
+        <div class="glass-orb"></div>
+        <p>Visualizing your future path...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: ANALYSIS RESULTS REPORT -->
+  <div class="cv-results-grid" *ngIf="selectedCv?.analysis">
+    <!-- Col 1: Profile Score Circle -->
+    <div class="card result-score-card">
+      <div class="circle-progress-wrapper">
+        <div class="score-circle-big">
+          <span class="num">{{ selectedCv.analysis.score || 82 }}</span>
+          <span class="lbl">SCORE</span>
+        </div>
+      </div>
+      <span class="level-tag-badge">🏆 Junior Developer</span>
+      
+      <div class="profile-analysis-text">
+        <h4>Profile Analysis</h4>
+        <p>{{ selectedCv.analysis.improvements?.[0] || "Your profile shows strong foundational skills. You're approaching Mid-level requirements in several key areas." }}</p>
+      </div>
+
+      <button class="btn btn-primary btn-generate-roadmap">
+        <span>Generate Roadmap</span> ✦
+      </button>
+    </div>
+
+    <!-- Col 2: Skills Lists -->
+    <div class="card result-skills-card">
+      <div class="skills-box-section">
+        <h4>✓ Skills You Have</h4>
+        <div class="skills-tags-flex">
+          <span class="tag-have" *ngFor="let skill of selectedCv.analysis.skills">{{ skill }}</span>
+        </div>
+        <p class="tag-source-lbl">Verified through CV analysis.</p>
+      </div>
+
+      <div class="skills-box-section missing-section">
+        <h4>⚠️ Missing Skills</h4>
+        <div class="skills-tags-flex">
+          <span class="tag-missing" *ngFor="let skill of selectedCv.analysis.missingSkills">{{ skill }}</span>
+        </div>
+        <p class="tag-priority-lbl">Prioritize {{ selectedCv.analysis.missingSkills?.[0] || 'TypeScript' }} for +12% match score.</p>
+      </div>
+    </div>
+
+    <!-- Col 3: Strategic Recommendations -->
+    <div class="card result-recs-card">
+      <h4>Recommendations</h4>
+      <span class="lbl-strategic">STRATEGIC NEXT STEPS</span>
+
+      <ul class="recs-strategic-list">
+        <li>Complete a TypeScript course to transition your React projects.</li>
+        <li>Implement Jest/React Testing Library to demonstrate reliability.</li>
+        <li>Build a small project using Next.js and GraphQL to bridge gaps.</li>
+      </ul>
+
+      <div class="skill-gap-progress-box">
+        <div class="gap-meta">
+          <span>Skill Gap Analysis</span>
+          <strong>18% Remainder</strong>
+        </div>
+        <div class="gap-progress-bar">
+          <div class="gap-progress-fill" style="width: 82%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

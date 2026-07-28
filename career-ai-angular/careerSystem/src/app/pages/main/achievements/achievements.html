@@ -1,0 +1,92 @@
+<div class="history-page-container">
+  
+  <!-- Top Summary statistics -->
+  <div class="grid-3 summary-stats-grid">
+    <!-- Stat 1: Total Analyses -->
+    <div class="card stat-summary-card">
+      <span class="stat-lbl">TOTAL ANALYSES</span>
+      <div class="stat-val-row">
+        <h3>24</h3>
+        <span class="stat-growth-badge bg-blue">+3 this month</span>
+      </div>
+    </div>
+
+    <!-- Stat 2: Average Score -->
+    <div class="card stat-summary-card">
+      <span class="stat-lbl">AVERAGE SCORE</span>
+      <div class="stat-val-row">
+        <h3>84<span class="sub">/100</span></h3>
+        <span class="stat-growth-badge-txt text-success">↗ 12% growth</span>
+      </div>
+    </div>
+
+    <!-- Stat 3: Career Level -->
+    <div class="card stat-summary-card">
+      <span class="stat-lbl">CAREER LEVEL</span>
+      <div class="stat-val-row">
+        <h3>Senior</h3>
+        <span class="stat-growth-badge bg-light-blue">Manager Path</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Submissions Table card -->
+  <div class="card submissions-table-card">
+    <div class="table-header-row">
+      <h4>Recent Submissions</h4>
+      <div class="table-actions">
+        <input type="text" class="form-control search-input" placeholder="🔍 Search resumes...">
+        <button class="btn btn-secondary">Filter</button>
+      </div>
+    </div>
+
+    <table class="submissions-table">
+      <thead>
+        <tr>
+          <th>DOCUMENT</th>
+          <th>DATE</th>
+          <th>SCORE</th>
+          <th>LEVEL</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of historyCVs">
+          <td class="doc-cell">
+            <span class="doc-icon">📄</span>
+            <div class="doc-name-box">
+              <strong>{{ item.title }}</strong>
+            </div>
+          </td>
+          <td class="date-cell">
+            <span>{{ item.date | date:'mediumDate' }}</span>
+            <span class="time">{{ item.date | date:'shortTime' }}</span>
+          </td>
+          <td class="score-cell">
+            <span class="score-comparison">{{ item.oldScore }} ➔ <strong>{{ item.score }}</strong></span>
+          </td>
+          <td class="level-cell">
+            <span class="status-badge status-info capitalize">{{ item.level }}</span>
+          </td>
+          <td class="actions-cell">
+            <button class="btn btn-secondary btn-view-report" routerLink="/app/cv">View Report</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination bar -->
+    <div class="table-pagination-row">
+      <span class="pagination-info">Showing 3 of 24 analyses</span>
+      <div class="pagination-controls">
+        <button class="btn btn-secondary btn-prev" disabled>◀</button>
+        <button class="btn btn-primary btn-page-num">1</button>
+        <button class="btn btn-secondary btn-page-num">2</button>
+        <button class="btn btn-secondary btn-page-num">3</button>
+        <button class="btn btn-secondary btn-next">▶</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>

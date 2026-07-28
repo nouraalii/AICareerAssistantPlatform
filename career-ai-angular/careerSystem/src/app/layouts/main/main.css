@@ -1,0 +1,146 @@
+.app-layout-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-app);
+}
+
+.sidebar-aside {
+  width: 280px;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+  z-index: var(--z-sidebar);
+}
+
+.sidebar-brand {
+  padding: var(--space-6) var(--space-6);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.brand-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary-600);
+}
+
+.sidebar-nav-menu {
+  flex: 1;
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nav-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.nav-menu-item:hover {
+  background-color: var(--color-slate-100);
+  color: var(--text-primary);
+}
+
+.nav-menu-item.active-nav {
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+
+.nav-menu-item .icon {
+  font-size: var(--text-lg);
+}
+
+.sidebar-footer-profile {
+  padding: var(--space-4);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-100);
+  color: var(--color-primary-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: var(--text-lg);
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.profile-membership {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.app-workspace-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-body-container {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1024px) {
+  .sidebar-aside {
+    width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout-shell {
+    flex-direction: column;
+  }
+  
+  .sidebar-aside {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  .sidebar-nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: var(--space-2);
+  }
+  
+  .nav-menu-item {
+    padding: var(--space-2) var(--space-3);
+    white-space: nowrap;
+  }
+  
+  .sidebar-footer-profile {
+    display: none; /* Hide on mobile to save space */
+  }
+}

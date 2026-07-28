@@ -1,0 +1,135 @@
+<div class="ai-tools-container">
+  
+  <div class="page-title-row">
+    <h1 class="text-gradient">AI Career Copilot</h1>
+    <p>Leverage generative models to simulate interviews, write cover letters, tailor resume wording, and test job compatibility.</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-banner">
+    <span>⚠️</span>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- Global Resume Selector -->
+  <div class="glass-card global-cv-selector" *ngIf="activeTab !== 'rewrite'">
+    <label class="form-label">Active Resume Version for AI Context</label>
+    <select [(ngModel)]="selectedCvId" class="form-control select-box">
+      <option value="">Choose resume...</option>
+      <option *ngFor="let cv of resumes" [value]="cv._id">{{ cv.title || 'Resume' }} ({{ cv.createdAt | date:'shortDate' }})</option>
+    </select>
+    <p class="sub" *ngIf="resumes.length === 0">⚠️ You need to upload a resume first to run these models.</p>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="glass-card tabs-card">
+    <div class="tools-tabs">
+      <button (click)="setTab('interview')" [class.active]="activeTab === 'interview'" class="tab-btn">⚡ Interview Prep</button>
+      <button (click)="setTab('cover')" [class.active]="activeTab === 'cover'" class="tab-btn">✍️ Cover Letter</button>
+      <button (click)="setTab('rewrite')" [class.active]="activeTab === 'rewrite'" class="tab-btn">✏️ Resume Rewriter</button>
+      <button (click)="setTab('match')" [class.active]="activeTab === 'match'" class="tab-btn">🎯 Job Match Scorer</button>
+    </div>
+
+    <!-- TAB 1: INTERVIEW PREP -->
+    <div *ngIf="activeTab === 'interview'" class="tab-content-pane">
+      <div class="input-form">
+        <h3>Simulate Interview Questions</h3>
+        <p class="desc-text">Generates custom behavioral and technical interview questions based on your resume and your target role.</p>
+        
+        <div class="form-group">
+          <label class="form-label">Target Role (Optional)</label>
+          <input type="text" [(ngModel)]="interviewRole" class="form-control" placeholder="e.g. Senior Angular Developer">
+        </div>
+        
+        <button (click)="generateQuestions()" [disabled]="isLoading" class="btn btn-primary">
+          <span *ngIf="!isLoading">Generate Questions</span>
+          <span *ngIf="isLoading" class="spinner"></span>
+        </button>
+      </div>
+
+      <div class="output-pane glass-card" *ngIf="interviewQuestionsResult">
+        <h4>📋 Tailored Interview Prep</h4>
+        <pre class="formatted-output">{{ interviewQuestionsResult }}</pre>
+      </div>
+    </div>
+
+    <!-- TAB 2: COVER LETTER -->
+    <div *ngIf="activeTab === 'cover'" class="tab-content-pane">
+      <div class="input-form">
+        <h3>Tailor a Cover Letter</h3>
+        <p class="desc-text">Generates a professional cover letter specifically matching your resume to a given job description.</p>
+        
+        <div class="form-group">
+          <label class="form-label">Applicant Name (For signature, optional)</label>
+          <input type="text" [(ngModel)]="applicantName" class="form-control" placeholder="Your Name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Paste Job Description *</label>
+          <textarea [(ngModel)]="coverJobDesc" rows="6" class="form-control" placeholder="Paste the job requirements, company background, and description here..."></textarea>
+        </div>
+
+        <button (click)="generateCoverLetter()" [disabled]="isLoading" class="btn btn-primary">
+          <span *ngIf="!isLoading">Write Cover Letter</span>
+          <span *ngIf="isLoading" class="spinner"></span>
+        </button>
+      </div>
+
+      <div class="output-pane glass-card" *ngIf="coverLetterResult">
+        <h4>📄 Tailored Cover Letter</h4>
+        <pre class="formatted-output">{{ coverLetterResult }}</pre>
+      </div>
+    </div>
+
+    <!-- TAB 3: RESUME REWRITER -->
+    <div *ngIf="activeTab === 'rewrite'" class="tab-content-pane">
+      <div class="input-form">
+        <h3>AI Section Wording Optimization</h3>
+        <p class="desc-text">Optimizes your resume bullet points to highlight impact and action verbs matching standard enterprise criteria.</p>
+        
+        <div class="form-group">
+          <label class="form-label">Target Role (Optional)</label>
+          <input type="text" [(ngModel)]="rewriteRole" class="form-control" placeholder="e.g. Lead Engineer">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Paste Resume Section Text *</label>
+          <textarea [(ngModel)]="sectionText" rows="5" class="form-control" placeholder="e.g. Responsible for writing unit tests and developing software modules..."></textarea>
+        </div>
+
+        <button (click)="rewriteResumeSection()" [disabled]="isLoading" class="btn btn-primary">
+          <span *ngIf="!isLoading">Optimize Wording</span>
+          <span *ngIf="isLoading" class="spinner"></span>
+        </button>
+      </div>
+
+      <div class="output-pane glass-card" *ngIf="rewriteResult">
+        <h4>💡 Optimized Copy Suggestion</h4>
+        <pre class="formatted-output">{{ rewriteResult }}</pre>
+      </div>
+    </div>
+
+    <!-- TAB 4: JOB MATCH -->
+    <div *ngIf="activeTab === 'match'" class="tab-content-pane">
+      <div class="input-form">
+        <h3>Compatibility Audit</h3>
+        <p class="desc-text">Runs comparative semantic analysis between your resume and a target job post to generate compatibility telemetry.</p>
+        
+        <div class="form-group">
+          <label class="form-label">Paste Target Job Description *</label>
+          <textarea [(ngModel)]="matchJobDesc" rows="6" class="form-control" placeholder="Paste full job description requirements here..."></textarea>
+        </div>
+
+        <button (click)="matchJobDescription()" [disabled]="isLoading" class="btn btn-primary">
+          <span *ngIf="!isLoading">Score Compatibility</span>
+          <span *ngIf="isLoading" class="spinner"></span>
+        </button>
+      </div>
+
+      <div class="output-pane glass-card" *ngIf="jobMatchResult">
+        <h4>📊 Compatibility Audit Summary</h4>
+        <pre class="formatted-output">{{ jobMatchResult }}</pre>
+      </div>
+    </div>
+
+  </div>
+</div>
